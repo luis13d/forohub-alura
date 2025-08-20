@@ -6,18 +6,22 @@ import com.dako.forohub.course.domain.CourseCategoryEnum;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public record TopicCreationRequestDto(
-    @NotBlank(message = "El campo título es obligatorio") 
+    @NotBlank(message = "Title is required") 
+    @Size(min = 5, max = 255, message = "Title must be between 5 and 255 characters")
     String title,
 
-    @NotBlank(message = "Debes incluir un mensaje en tu post") 
+    @NotBlank(message = "Message is required") 
+    @Size(min = 10, max = 2000, message = "Message must be between 10 and 2000 characters")
     String message,
 
-    @NotNull(message = "La categoría del curso es obligatoria")
+    @NotNull(message = "Course category is required")
     CourseCategoryEnum category,
 
-    @NotBlank(message = "El nombre del curso es obligatorio")
+    @NotBlank(message = "Course name is required")
+    @Size(min = 2, max = 50, message = "Course name must be between 2 and 50 characters")
     String courseName,
 
     LocalDateTime createdAt
